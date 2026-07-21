@@ -36,4 +36,5 @@ services:
 
 networks:
   web:
-    name: ${DOCKER_NETWORK:-web}
+    external: true
+    name: web
