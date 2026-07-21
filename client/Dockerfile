@@ -5,11 +5,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 
-COPY . .
-
-# URL du serveur Socket.IO utilisee au build (injectee dans le bundle Vite).
-ARG VITE_SERVER_URL=http://localhost:4000
+ARG VITE_SERVER_URL=
 ENV VITE_SERVER_URL=$VITE_SERVER_URL
+
+COPY . .
 
 RUN npm run build
 

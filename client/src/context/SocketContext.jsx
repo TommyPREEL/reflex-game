@@ -4,7 +4,8 @@ import { io } from 'socket.io-client';
 import { getOrCreatePlayerId, getStoredPlayerName, storePlayerName } from '../hooks/usePlayerId.js';
 import { SOCKET_EVENTS } from '../socketEvents.js';
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:4000';
+const configuredServerUrl = import.meta.env.VITE_SERVER_URL?.trim();
+const SERVER_URL = configuredServerUrl || undefined;
 
 const SocketContext = createContext(null);
 
